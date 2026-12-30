@@ -467,10 +467,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f"
 dependencies = [
  "cfg-if",
- "js-sys",
  "libc",
  "r-efi",
- "wasm-bindgen",
 ]
 
 [[package]]
@@ -700,7 +698,6 @@ name = "kanlo-toaster"
 version = "0.1.0"
 dependencies = [
  "leptos",
- "uuid",
  "wasm-bindgen-futures",
  "wasm-bindgen-test",
  "web-sys",
@@ -731,7 +728,6 @@ dependencies = [
  "cfg-if",
  "either_of",
  "futures",
- "getrandom",
  "hydration_context",
  "leptos_config",
  "leptos_dom",
@@ -1650,17 +1646,7 @@ checksum = "22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
 dependencies = [
  "getrandom",
  "js-sys",
- "uuid-rng-internal",
  "wasm-bindgen",
-]
-
-[[package]]
-name = "uuid-rng-internal"
-version = "1.30.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d90d96a7f8195eef73b28dbfe2934da0b4c8b605407bf8c6abd58d7e00ed68cb"
-dependencies = [
- "getrandom",
 ]
 
 [[package]]
