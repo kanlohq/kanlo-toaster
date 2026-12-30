@@ -1,0 +1,20 @@
+[package]
+name = "kanlo-toaster"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+leptos = { version = "0.8", default-features = false, features = ["csr"] }
+uuid = { version = "1", features = ["v4", "js"] }
+web-sys = { version = "0.3", features = [
+    "Window",
+    "Document",
+    "Element",
+    "Event",
+    "EventTarget",
+    "MouseEvent",
+] }
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"
+wasm-bindgen-futures = "0.4"
