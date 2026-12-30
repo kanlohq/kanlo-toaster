@@ -15,13 +15,23 @@ impl Default for ToasterOptions {
 }
 
 pub enum ToastPosition {
+    TopLeft,
+    TopCenter,
     TopRight,
+    BottomLeft,
+    BottomCenter,
+    BottomRight,
 }
 
 impl ToastPosition {
     pub fn as_str(&self) -> &'static str {
         match self {
             Self::TopRight => "top-right",
+            Self::TopCenter => "top-center",
+            Self::TopLeft => "top-left",
+            Self::BottomRight => "bottom-right",
+            Self::BottomCenter => "bottom-center",
+            Self::BottomLeft => "bottom-left",
         }
     }
 }
