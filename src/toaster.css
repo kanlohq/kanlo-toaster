@@ -1,0 +1,62 @@
+.kanlo-toaster {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(356px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.kanlo-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  background: var(--popover, #fff);
+  color: var(--popover-foreground, #171717);
+  border: 1px solid var(--border, #ededed);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  pointer-events: auto;
+  animation: kanlo-toast-in 0.4s ease;
+}
+.kanlo-toast::before {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: currentColor;
+  font-size: 10px;
+  font-weight: 700;
+  -webkit-text-fill-color: var(--popover, #fff);
+}
+.kanlo-toast--success::before {
+  content: "✓";
+}
+.kanlo-toast--error::before {
+  content: "✕";
+}
+.kanlo-toast--warning::before {
+  content: "!";
+}
+.kanlo-toast--info::before {
+  content: "i";
+}
+@keyframes kanlo-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kanlo-toast {
+    animation: none;
+  }
+}

@@ -29,15 +29,23 @@ impl Toast {
     }
 
     fn push(&self, kind: ToastKind, message: impl Into<String>) {
-        self.toasts.update(|toasts| {
-            let id = toasts.last().map_or(1, |toast| toast.id + 1);
+        let toasts = self.toasts;
+        let id = toasts.with_untracked(|list| list.last().map_or(1, |t| t.id + 1));
 
-            toasts.push(ToastData {
+        toasts.update(|list| {
+            list.push(ToastData {
                 id,
                 kind,
                 message: message.into(),
             });
         });
+
+        set_timeout(
+            move || {
+                toasts.try_update(|list| list.retain(|t| t.id != id));
+            },
+            std::time::Duration::from_secs(4),
+        );
     }
 }
 

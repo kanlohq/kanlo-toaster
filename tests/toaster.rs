@@ -1,7 +1,10 @@
 use kanlo_toaster::{Toaster, toast};
 use leptos::prelude::*;
 use wasm_bindgen_test::*;
-use web_sys::{js_sys, wasm_bindgen::{self, JsCast}};
+use web_sys::{
+    js_sys,
+    wasm_bindgen::{self, JsCast},
+};
 
 wasm_bindgen_test_configure!(run_in_browser);
 
@@ -46,26 +49,16 @@ fn document() -> web_sys::Document {
     web_sys::window().unwrap().document().unwrap()
 }
 
-fn mount_test_app() -> (
-    web_sys::HtmlElement,
-    impl Sized,
-) {
+fn mount_test_app() -> (web_sys::HtmlElement, impl Sized) {
     let container = document()
         .create_element("div")
         .unwrap()
         .dyn_into::<web_sys::HtmlElement>()
         .unwrap();
 
-    document()
-        .body()
-        .unwrap()
-        .append_child(&container)
-        .unwrap();
+    document().body().unwrap().append_child(&container).unwrap();
 
-    let handle = mount_to(
-        container.clone(),
-        || view! { <TestApp /> },
-    );
+    let handle = mount_to(container.clone(), || view! { <TestApp /> });
 
     (container, handle)
 }
@@ -97,7 +90,10 @@ fn toaster_renders() {
     web_sys::console::log_1(&container.inner_html().into());
 
     assert!(
-        container.query_selector("#kanlo-toaster").unwrap().is_some()
+        container
+            .query_selector("#kanlo-toaster")
+            .unwrap()
+            .is_some()
     );
 }
 
@@ -106,17 +102,11 @@ async fn success_toast_renders() {
     let (container, _handle) = mount_test_app();
 
     click_button(&container, "success-button");
-    
-    let promise = js_sys::Promise::resolve(&wasm_bindgen::JsValue::NULL);
-    wasm_bindgen_futures::JsFuture::from(promise)
-        .await
-        .unwrap();
 
-    assert_toast(
-        &container,
-        ".kanlo-toast--success",
-        "Success message",
-    );
+    let promise = js_sys::Promise::resolve(&wasm_bindgen::JsValue::NULL);
+    wasm_bindgen_futures::JsFuture::from(promise).await.unwrap();
+
+    assert_toast(&container, ".kanlo-toast--success", "Success message");
 }
 
 #[wasm_bindgen_test]
@@ -124,17 +114,11 @@ async fn error_toast_renders() {
     let (container, _handle) = mount_test_app();
 
     click_button(&container, "error-button");
-    
-    let promise = js_sys::Promise::resolve(&wasm_bindgen::JsValue::NULL);
-    wasm_bindgen_futures::JsFuture::from(promise)
-        .await
-        .unwrap();
 
-    assert_toast(
-        &container,
-        ".kanlo-toast--error",
-        "Error message",
-    );
+    let promise = js_sys::Promise::resolve(&wasm_bindgen::JsValue::NULL);
+    wasm_bindgen_futures::JsFuture::from(promise).await.unwrap();
+
+    assert_toast(&container, ".kanlo-toast--error", "Error message");
 }
 
 #[wasm_bindgen_test]
@@ -142,17 +126,11 @@ async fn warning_toast_renders() {
     let (container, _handle) = mount_test_app();
 
     click_button(&container, "warning-button");
-    
-    let promise = js_sys::Promise::resolve(&wasm_bindgen::JsValue::NULL);
-    wasm_bindgen_futures::JsFuture::from(promise)
-        .await
-        .unwrap();
 
-    assert_toast(
-        &container,
-        ".kanlo-toast--warning",
-        "Warning message",
-    );
+    let promise = js_sys::Promise::resolve(&wasm_bindgen::JsValue::NULL);
+    wasm_bindgen_futures::JsFuture::from(promise).await.unwrap();
+
+    assert_toast(&container, ".kanlo-toast--warning", "Warning message");
 }
 
 #[wasm_bindgen_test]
@@ -162,13 +140,7 @@ async fn info_toast_renders() {
     click_button(&container, "info-button");
 
     let promise = js_sys::Promise::resolve(&wasm_bindgen::JsValue::NULL);
-    wasm_bindgen_futures::JsFuture::from(promise)
-        .await
-        .unwrap();
+    wasm_bindgen_futures::JsFuture::from(promise).await.unwrap();
 
-    assert_toast(
-        &container,
-        ".kanlo-toast--info",
-        "Info message",
-    );
+    assert_toast(&container, ".kanlo-toast--info", "Info message");
 }
