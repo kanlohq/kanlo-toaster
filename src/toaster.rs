@@ -41,7 +41,7 @@ pub fn Toaster(
     view! {
         <>
             {children}
-            <style>{include_str!("toaster.css")}</style>
+            <style inner_html=include_str!("toaster.css")></style>
             <div
                 id="kanlo-toaster"
                 class="kanlo-toaster"
