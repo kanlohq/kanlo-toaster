@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use crate::toast::Toast;
+use crate::toast_state::{Toast, ToastData};
 
 pub struct ToasterOptions {
     pub position: ToastPosition,
@@ -28,39 +28,50 @@ impl ToastPosition {
 
 #[component]
 pub fn Toaster(
-    #[prop(default = ToasterOptions::default())] options: ToasterOptions,
+    children: Children,
+    #[prop(default = ToasterOptions::default())]
+    options: ToasterOptions,
 ) -> impl IntoView {
-    let toasts = expect_context::<Toast>().toasts;
+    let toast = Toast::new();
+    let toasts = toast.toasts;
+
+    provide_context(toast);
+
+    let children = children();
 
     view! {
-        <div
-            id="kanlo-toaster"
-            class="kanlo-toaster"
-            data-position=options.position.as_str()
-            aria-live="polite"
-            aria-atomic="false"
-        >
-            {move || {
-                toasts.get()
-                    .into_iter()
-                    .map(|toast| {
-                        let class = format!(
-                            "kanlo-toast kanlo-toast--{}",
-                            toast.kind.as_str()
-                        );
+        <>
+            {children}
 
-                        view! {
-                            <div
-                                class=class
-                                role="status"
-                                data-toast-id=toast.id
-                            >
-                                {toast.message}
-                            </div>
-                        }
-                    })
-                    .collect_view()
-            }}
-        </div>
+            <div
+                id="kanlo-toaster"
+                class="kanlo-toaster"
+                data-position=options.position.as_str()
+                aria-live="polite"
+                aria-atomic="false"
+            >
+                {move || {
+                    toasts.get()
+                        .into_iter()
+                        .map(|toast: ToastData| {
+                            let class = format!(
+                                "kanlo-toast kanlo-toast--{}",
+                                toast.kind.as_str()
+                            );
+
+                            view! {
+                                <div
+                                    class=class
+                                    role="status"
+                                    data-toast-id=toast.id
+                                >
+                                    {toast.message}
+                                </div>
+                            }
+                        })
+                        .collect_view()
+                }}
+            </div>
+        </>
     }
 }

@@ -1,5 +1,5 @@
-mod toast;
+mod toast_state;
 mod toaster;
 
-pub use toast::Toast;
-pub use toaster::{ToastPosition, Toaster, ToasterOptions};
+pub use toaster::{Toaster, ToasterOptions, ToastPosition};
+pub use toast_state::api as toast;

@@ -6,31 +6,29 @@ pub struct Toast {
 }
 
 impl Toast {
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             toasts: RwSignal::new(Vec::new()),
         }
     }
 
-    pub fn success(&self, message: impl Into<String>) {
+    pub(crate) fn success(&self, message: impl Into<String>) {
         self.push(ToastKind::Success, message);
     }
 
-    pub fn error(&self, message: impl Into<String>) {
+    pub(crate) fn error(&self, message: impl Into<String>) {
         self.push(ToastKind::Error, message);
     }
 
-    pub fn warning(&self, message: impl Into<String>) {
+    pub(crate) fn warning(&self, message: impl Into<String>) {
         self.push(ToastKind::Warning, message);
     }
 
-    pub fn info(&self, message: impl Into<String>) {
+    pub(crate) fn info(&self, message: impl Into<String>) {
         self.push(ToastKind::Info, message);
     }
 
     fn push(&self, kind: ToastKind, message: impl Into<String>) {
-        web_sys::console::log_1(&"Toast::push called".into());
-
         self.toasts.update(|toasts| {
             let id = toasts.last().map_or(1, |toast| toast.id + 1);
 
@@ -40,8 +38,26 @@ impl Toast {
                 message: message.into(),
             });
         });
+    }
+}
 
-        web_sys::console::log_1(&format!("Toast count: {}", self.toasts.get().len()).into());
+pub mod api {
+    use super::*;
+
+    pub fn success(message: impl Into<String>) {
+        expect_context::<Toast>().success(message);
+    }
+
+    pub fn error(message: impl Into<String>) {
+        expect_context::<Toast>().error(message);
+    }
+
+    pub fn warning(message: impl Into<String>) {
+        expect_context::<Toast>().warning(message);
+    }
+
+    pub fn info(message: impl Into<String>) {
+        expect_context::<Toast>().info(message);
     }
 }
 

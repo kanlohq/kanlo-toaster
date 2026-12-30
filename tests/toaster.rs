@@ -1,4 +1,4 @@
-use kanlo_toaster::{Toast, Toaster};
+use kanlo_toaster::{Toaster, toast};
 use leptos::prelude::*;
 use wasm_bindgen_test::*;
 use web_sys::{js_sys, wasm_bindgen::{self, JsCast}};
@@ -7,47 +7,38 @@ wasm_bindgen_test_configure!(run_in_browser);
 
 #[component]
 fn TestApp() -> impl IntoView {
-    let toast = Toast::new();
-
-    provide_context(toast.clone());
-
-    let success = toast.clone();
-    let error = toast.clone();
-    let warning = toast.clone();
-    let info = toast;
-
     view! {
-        <main>
-            <Toaster />
+        <Toaster>
+            <main>
+                <button
+                    id="success-button"
+                    on:click=move |_| toast::success("Success message")
+                >
+                    "Success"
+                </button>
 
-            <button
-                id="success-button"
-                on:click=move |_| success.success("Success message")
-            >
-                "Success"
-            </button>
+                <button
+                    id="error-button"
+                    on:click=move |_| toast::error("Error message")
+                >
+                    "Error"
+                </button>
 
-            <button
-                id="error-button"
-                on:click=move |_| error.error("Error message")
-            >
-                "Error"
-            </button>
+                <button
+                    id="warning-button"
+                    on:click=move |_| toast::warning("Warning message")
+                >
+                    "Warning"
+                </button>
 
-            <button
-                id="warning-button"
-                on:click=move |_| warning.warning("Warning message")
-            >
-                "Warning"
-            </button>
-
-            <button
-                id="info-button"
-                on:click=move |_| info.info("Info message")
-            >
-                "Info"
-            </button>
-        </main>
+                <button
+                    id="info-button"
+                    on:click=move |_| toast::info("Info message")
+                >
+                    "Info"
+                </button>
+            </main>
+        </Toaster>
     }
 }
 
