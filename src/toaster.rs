@@ -40,26 +40,26 @@ pub fn Toaster(
 
     view! {
         <>
-            // <style>
-            //     "
-            //     @keyframes kanlo-toast-in {
-            //         from {
-            //             opacity: 0;
-            //             transform: translateY(-100%);
-            //         }
-            //         to {
-            //             opacity: 1;
-            //             transform: translateY(0);
-            //         }
-            //     }
+            <style>
+                "
+                @keyframes kanlo-toast-in {
+                    from {
+                        opacity: 0;
+                        transform: translateY(-100%);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
                 
-            //     @media (prefers-reduced-motion: reduce) {
-            //         .kanlo-toast {
-            //             animation: none !important;
-            //         }
-            //     }
-            //     "
-            // </style>
+                @media (prefers-reduced-motion: reduce) {
+                    .kanlo-toast {
+                        animation: none !important;
+                    }
+                }
+                "
+            </style>
             {children}
 
             <div
