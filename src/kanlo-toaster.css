@@ -134,3 +134,33 @@
     transition: none;
   }
 }
+
+.kanlo-toast-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--popover-foreground, #171717);
+  opacity: 0.5;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    background 0.2s;
+}
+
+.kanlo-toast-close:hover {
+  opacity: 1;
+  background: var(--border, #ededed);
+}
+
+.kanlo-toast-close svg {
+  width: 14px;
+  height: 14px;
+}
