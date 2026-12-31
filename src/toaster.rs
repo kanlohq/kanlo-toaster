@@ -51,6 +51,7 @@ pub fn Toaster(
     let toast = Toast::new(options.duration);
     let toasts = toast.toasts;
     let dismiss = toast.clone();
+    let close_button = options.close_button;
 
     provide_context(toast);
 
@@ -92,22 +93,34 @@ pub fn Toaster(
                             }
                             ToastKind::Info => (view! { <Icon glyph=LucideGlyph::Info /> }, "info"),
                         };
+                        let close = if close_button {
+                            let dismiss = dismiss.clone();
+                            Some(
+
+                                view! {
+                                    <button
+                                        type="button"
+                                        class="kanlo-toast-close"
+                                        aria-label="Dismiss notification"
+                                        on:click=move |_| dismiss.dismiss(id)
+                                    >
+                                        <Icon glyph=LucideGlyph::X />
+                                    </button>
+                                },
+                            )
+                        } else {
+                            None
+                        };
 
                         view! {
                             <div class="kanlo-toast" role="status" data-toast-id=id data-kind=kind>
-                                <button
-                                    type="button"
-                                    class="kanlo-toast-close"
-                                    aria-label="Dismiss notification"
-                                    on:click=move |_| dismiss.dismiss(id)
-                                >
-                                    <Icon glyph=LucideGlyph::X />
-                                </button>
+                                {close}
 
-                                <span aria-hidden="true" class="kanlo-toast-icon">{icon}</span>
+                                <span aria-hidden="true" class="kanlo-toast-icon">
+                                    {icon}
+                                </span>
 
                                 {toast.message}
-
                             </div>
                         }
                     }

@@ -29,7 +29,7 @@ pub fn App() -> impl IntoView {
     provide_meta_context();
 
     view! {
-        <Toaster options=ToasterOptions { duration: 100000, position: kanlo_toaster::ToastPosition::TopRight, close_button: true }>
+        <Toaster options=ToasterOptions { duration: 100000, position: kanlo_toaster::ToastPosition::TopRight, close_button: false }>
             <Stylesheet id="leptos" href="/pkg/demo.css"/>
             <Title text="Kanlo Toaster Playground"/>
 
