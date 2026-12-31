@@ -1,3 +1,4 @@
+use lepticons::{Icon, LucideGlyph};
 use leptos::prelude::*;
 
 use crate::toast_state::{Toast, ToastData, ToastKind};
@@ -45,6 +46,7 @@ pub fn Toaster(
 
     let toast = Toast::new();
     let toasts = toast.toasts;
+    let dismiss = toast.clone();
 
     provide_context(toast);
 
@@ -66,26 +68,41 @@ pub fn Toaster(
                 <For
                     each=move || toasts.get()
                     key=|toast| toast.id
-                    children=|toast: ToastData| {
+                    children=move |toast: ToastData| {
+                        let dismiss = dismiss.clone();
+                        let id = toast.id;
                         let (icon, kind) = match toast.kind {
-                            ToastKind::Success => ("✓", "success"),
-                            ToastKind::Error => ("✕", "error"),
-                            ToastKind::Warning => ("!", "warning"),
-                            ToastKind::Info => ("i", "info"),
+                            ToastKind::Success => {
+                                (
+
+                                    view! { <Icon glyph=LucideGlyph::Check /> },
+                                    "success",
+                                )
+                            }
+                            ToastKind::Error => (view! { <Icon glyph=LucideGlyph::X /> }, "error"),
+                            ToastKind::Warning => {
+                                (
+                                    view! { <Icon glyph=LucideGlyph::TriangleExclamationPoint /> },
+                                    "warning",
+                                )
+                            }
+                            ToastKind::Info => (view! { <Icon glyph=LucideGlyph::Info /> }, "info"),
                         };
 
                         view! {
-                            <div
-                                class="kanlo-toast"
-                                role="status"
-                                data-toast-id=toast.id
-                                data-kind=kind
-                            >
-                                <span aria-hidden="true">
-                                    {icon}
-                                </span>
+                            <div class="kanlo-toast" role="status" data-toast-id=id data-kind=kind>
+                                <span aria-hidden="true">{icon}</span>
 
                                 {toast.message}
+
+                                <button
+                                    type="button"
+                                    class="kanlo-toast-close"
+                                    aria-label="Dismiss notification"
+                                    on:click=move |_| dismiss.dismiss(id)
+                                >
+                                    <Icon glyph=LucideGlyph::X />
+                                </button>
                             </div>
                         }
                     }

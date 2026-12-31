@@ -47,6 +47,12 @@ impl Toast {
             std::time::Duration::from_secs(4),
         );
     }
+
+    pub(crate) fn dismiss(&self, id: u64) {
+        self.toasts.update(|list| {
+            list.retain(|toast| toast.id != id);
+        });
+    }
 }
 
 pub mod api {

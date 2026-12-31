@@ -14,6 +14,7 @@ hydrate = [
 
 [dependencies]
 leptos = "0.8"
+lepticons = "0.14"
 web-sys = { version = "0.3", features = [
     "Window",
     "Document",
