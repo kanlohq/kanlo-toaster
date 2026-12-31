@@ -50,7 +50,7 @@ fn HomePage() -> impl IntoView {
         <h1>"Kanlo Toaster Playground"</h1>
 
         <button on:click=move |_| {
-            toast::success("Button clicked!");
+            toast::success("Button clicked!").duration(500);
         }>
             "Success"
         </button>

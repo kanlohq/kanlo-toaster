@@ -1,3 +1,4 @@
+
 use leptos::prelude::*;
 
 #[derive(Clone)]
@@ -14,39 +15,34 @@ impl Toast {
         }
     }
 
-    pub(crate) fn success(&self, message: impl Into<String>) {
-        self.push(ToastKind::Success, message);
-    }
-
-    pub(crate) fn error(&self, message: impl Into<String>) {
-        self.push(ToastKind::Error, message);
-    }
-
-    pub(crate) fn warning(&self, message: impl Into<String>) {
-        self.push(ToastKind::Warning, message);
-    }
-
-    pub(crate) fn info(&self, message: impl Into<String>) {
-        self.push(ToastKind::Info, message);
-    }
-
-    fn push(&self, kind: ToastKind, message: impl Into<String>) {
+    fn push(
+        &self,
+        kind: ToastKind,
+        message: String,
+        duration: Option<u32>,
+    ) {
         let toasts = self.toasts;
-        let id = toasts.with_untracked(|list| list.last().map_or(1, |t| t.id + 1));
+        let id = toasts.with_untracked(|list| {
+            list.iter().map(|toast| toast.id).max().unwrap_or(0) + 1
+        });
+
+        let duration = duration.unwrap_or(self.duration);
 
         toasts.update(|list| {
             list.push(ToastData {
                 id,
                 kind,
-                message: message.into(),
+                message,
             });
         });
 
         set_timeout(
             move || {
-                toasts.try_update(|list| list.retain(|t| t.id != id));
+                toasts.try_update(|list| {
+                    list.retain(|toast| toast.id != id);
+                });
             },
-            std::time::Duration::from_millis(self.duration as u64),
+            std::time::Duration::from_millis(duration as u64),
         );
     }
 
@@ -60,20 +56,53 @@ impl Toast {
 pub mod api {
     use super::*;
 
-    pub fn success(message: impl Into<String>) {
-        expect_context::<Toast>().success(message);
+    pub fn success(message: impl Into<String>) -> ToastBuilder {
+        ToastBuilder::new(ToastKind::Success, message)
     }
 
-    pub fn error(message: impl Into<String>) {
-        expect_context::<Toast>().error(message);
+    pub fn error(message: impl Into<String>) -> ToastBuilder {
+        ToastBuilder::new(ToastKind::Error, message)
     }
 
-    pub fn warning(message: impl Into<String>) {
-        expect_context::<Toast>().warning(message);
+    pub fn warning(message: impl Into<String>) -> ToastBuilder {
+        ToastBuilder::new(ToastKind::Warning, message)
     }
 
-    pub fn info(message: impl Into<String>) {
-        expect_context::<Toast>().info(message);
+    pub fn info(message: impl Into<String>) -> ToastBuilder {
+        ToastBuilder::new(ToastKind::Info, message)
+    }
+}
+
+pub struct ToastBuilder {
+    toast: Toast,
+    kind: ToastKind,
+    message: String,
+    duration: Option<u32>,
+}
+
+impl ToastBuilder {
+    fn new(kind: ToastKind, message: impl Into<String>) -> Self {
+        Self {
+            toast: expect_context::<Toast>(),
+            kind,
+            message: message.into(),
+            duration: None,
+        }
+    }
+
+    pub fn duration(mut self, duration: u32) -> Self {
+        self.duration = Some(duration);
+        self
+    }
+}
+
+impl Drop for ToastBuilder {
+    fn drop(&mut self) {
+        self.toast.push(
+            self.kind,
+            self.message.clone(),
+            self.duration,
+        );
     }
 }
 
