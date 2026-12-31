@@ -26,12 +26,12 @@ pub enum ToastPosition {
 impl ToastPosition {
     pub fn as_str(&self) -> &'static str {
         match self {
-            Self::TopRight => "top-right",
-            Self::TopCenter => "top-center",
             Self::TopLeft => "top-left",
-            Self::BottomRight => "bottom-right",
-            Self::BottomCenter => "bottom-center",
+            Self::TopCenter => "top-center",
+            Self::TopRight => "top-right",
             Self::BottomLeft => "bottom-left",
+            Self::BottomCenter => "bottom-center",
+            Self::BottomRight => "bottom-right",
         }
     }
 }
@@ -41,6 +41,8 @@ pub fn Toaster(
     children: Children,
     #[prop(default = ToasterOptions::default())] options: ToasterOptions,
 ) -> impl IntoView {
+    const TOASTER_CSS: &str = include_str!("kanlo-toaster.css");
+
     let toast = Toast::new();
     let toasts = toast.toasts;
 
@@ -50,26 +52,8 @@ pub fn Toaster(
 
     view! {
         <>
-            <style>
-                "
-                @keyframes kanlo-toast-in {
-                    from {
-                        opacity: 0;
-                        transform: translateY(-100%);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
-                }
-                
-                @media (prefers-reduced-motion: reduce) {
-                    .kanlo-toast {
-                        animation: none !important;
-                    }
-                }
-                "
-            </style>
+            <style>{TOASTER_CSS}</style>
+
             {children}
 
             <div
@@ -78,17 +62,6 @@ pub fn Toaster(
                 data-position=options.position.as_str()
                 aria-live="polite"
                 aria-atomic="false"
-                style="
-                position: fixed;
-                top: 24px;
-                right: 24px;
-                z-index: 9999;
-                display: flex;
-                flex-direction: column;
-                gap: 14px;
-                width: min(356px, calc(100vw - 32px));
-                pointer-events: none;
-                "
             >
                 <For
                     each=move || toasts.get()
@@ -107,38 +80,8 @@ pub fn Toaster(
                                 role="status"
                                 data-toast-id=toast.id
                                 data-kind=kind
-                                style="
-                                display: flex;
-                                align-items: center;
-                                gap: 8px;
-                                padding: 16px;
-                                background: var(--popover, #fff);
-                                color: var(--popover-foreground, #171717);
-                                border: 1px solid var(--border, #ededed);
-                                border-radius: 8px;
-                                box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
-                                font-size: 13px;
-                                font-weight: 500;
-                                line-height: 1.5;
-                                pointer-events: auto;
-                                animation: kanlo-toast-in 0.4s ease;
-                                "
                             >
-                                <span
-                                    aria-hidden="true"
-                                    style="
-                                    display: grid;
-                                    place-items: center;
-                                    flex: none;
-                                    width: 16px;
-                                    height: 16px;
-                                    border-radius: 50%;
-                                    background: currentColor;
-                                    color: var(--popover, #fff);
-                                    font-size: 10px;
-                                    font-weight: 700;
-                                    "
-                                >
+                                <span aria-hidden="true">
                                     {icon}
                                 </span>
 
