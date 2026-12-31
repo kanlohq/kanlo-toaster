@@ -2,6 +2,7 @@
   position: fixed;
   z-index: 9999;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: min(356px, calc(100vw - 32px));
   pointer-events: none;
 }
@@ -39,6 +40,7 @@
   align-items: center;
   gap: 8px;
   padding: 16px;
+  min-width: 0;
   background: var(--popover, #fff);
   color: var(--popover-foreground, #171717);
   border: 1px solid var(--border, #ededed);
@@ -85,14 +87,24 @@
   pointer-events: none;
 }
 
+.kanlo-toaster:hover {
+  grid-template-rows: none;
+  gap: 14px;
+}
+
 .kanlo-toaster:hover .kanlo-toast {
+  grid-area: auto;
   transform: none;
   opacity: 1;
   pointer-events: auto;
 }
 
-.kanlo-toaster:hover .kanlo-toast:not(:first-child) {
-  margin-top: 14px;
+.kanlo-toaster:hover .kanlo-toast:nth-last-child(n + 4) {
+  opacity: 1;
+}
+
+[data-position^="bottom"].kanlo-toaster:hover {
+  align-content: end;
 }
 
 .kanlo-toast::after {
