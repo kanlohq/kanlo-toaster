@@ -170,3 +170,16 @@
   width: 14px;
   height: 14px;
 }
+
+.kanlo-toast-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--popover-foreground, #171717);
+  color: var(--popover, #fff);
+  font-size: 10px;
+  font-weight: 700;
+}

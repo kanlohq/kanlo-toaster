@@ -100,11 +100,9 @@ pub fn Toaster(
                                     <Icon glyph=LucideGlyph::X />
                                 </button>
 
-                                <span aria-hidden="true">{icon}</span>
+                                <span aria-hidden="true" class="kanlo-toast-icon">{icon}</span>
 
                                 {toast.message}
-
-                                <button type="button">"TEST BUTTON"</button>
 
                             </div>
                         }
