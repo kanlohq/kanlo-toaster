@@ -84,7 +84,7 @@ pub fn Toaster(
                                     "success",
                                 )
                             }
-                            ToastKind::Error => (view! { <Icon glyph=LucideGlyph::X /> }, "error"),
+                            ToastKind::Error => (view! { <Icon glyph=LucideGlyph::ExclamationMark /> }, "error"),
                             ToastKind::Warning => {
                                 (
                                     view! { <Icon glyph=LucideGlyph::TriangleExclamationPoint /> },
@@ -120,7 +120,13 @@ pub fn Toaster(
                                     {icon}
                                 </span>
 
-                                {toast.message}
+                                <div class="kanlo-toast-content">
+                                    {toast.message}
+
+                                    {toast.description.clone().map(|description| view! {
+                                        <span class="kanlo-toast-description">{description}</span>
+                                    })}
+                                </div>
                             </div>
                         }
                     }

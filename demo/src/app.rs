@@ -29,7 +29,7 @@ pub fn App() -> impl IntoView {
     provide_meta_context();
 
     view! {
-        <Toaster options=ToasterOptions { duration: 100000, position: kanlo_toaster::ToastPosition::TopRight, close_button: false }>
+        <Toaster options=ToasterOptions { duration: 100000, position: kanlo_toaster::ToastPosition::TopRight, close_button: true }>
             <Stylesheet id="leptos" href="/pkg/demo.css"/>
             <Title text="Kanlo Toaster Playground"/>
 
@@ -56,7 +56,7 @@ fn HomePage() -> impl IntoView {
         </button>
 
         <button on:click=move |_| {
-            toast::error("Something went wrong!");
+            toast::error("Something went wrong!").description("An error occurred.");
         }>
             "Error"
         </button>

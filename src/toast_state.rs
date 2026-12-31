@@ -20,6 +20,7 @@ impl Toast {
         kind: ToastKind,
         message: String,
         duration: Option<u32>,
+        description: Option<String>,
     ) {
         let toasts = self.toasts;
         let id = toasts.with_untracked(|list| {
@@ -33,6 +34,7 @@ impl Toast {
                 id,
                 kind,
                 message,
+                description,
             });
         });
 
@@ -78,6 +80,7 @@ pub struct ToastBuilder {
     kind: ToastKind,
     message: String,
     duration: Option<u32>,
+    description: Option<String>,
 }
 
 impl ToastBuilder {
@@ -87,11 +90,17 @@ impl ToastBuilder {
             kind,
             message: message.into(),
             duration: None,
+            description: None,
         }
     }
 
     pub fn duration(mut self, duration: u32) -> Self {
         self.duration = Some(duration);
+        self
+    }
+
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
         self
     }
 }
@@ -102,6 +111,7 @@ impl Drop for ToastBuilder {
             self.kind,
             self.message.clone(),
             self.duration,
+            self.description.clone(),
         );
     }
 }
@@ -130,4 +140,5 @@ pub(crate) struct ToastData {
     pub id: u64,
     pub kind: ToastKind,
     pub message: String,
+    pub description: Option<String>,
 }
