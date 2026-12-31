@@ -1,4 +1,3 @@
-
 use leptos::prelude::*;
 
 #[derive(Clone)]
@@ -23,9 +22,8 @@ impl Toast {
         description: Option<String>,
     ) {
         let toasts = self.toasts;
-        let id = toasts.with_untracked(|list| {
-            list.iter().map(|toast| toast.id).max().unwrap_or(0) + 1
-        });
+        let id =
+            toasts.with_untracked(|list| list.iter().map(|toast| toast.id).max().unwrap_or(0) + 1);
 
         let duration = duration.unwrap_or(self.duration);
 

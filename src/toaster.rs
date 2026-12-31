@@ -19,6 +19,7 @@ impl Default for ToasterOptions {
     }
 }
 
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ToastPosition {
     TopLeft,
     TopCenter,

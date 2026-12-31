@@ -15,28 +15,28 @@ fn TestApp() -> impl IntoView {
             <main>
                 <button
                     id="success-button"
-                    on:click=move |_| toast::success("Success message")
+                    on:click=move |_| { toast::success("Success message"); }
                 >
                     "Success"
                 </button>
 
                 <button
                     id="error-button"
-                    on:click=move |_| toast::error("Error message")
+                    on:click=move |_| { toast::error("Error message"); }
                 >
                     "Error"
                 </button>
 
                 <button
                     id="warning-button"
-                    on:click=move |_| toast::warning("Warning message")
+                    on:click=move |_| { toast::warning("Warning message"); }
                 >
                     "Warning"
                 </button>
 
                 <button
                     id="info-button"
-                    on:click=move |_| toast::info("Info message")
+                    on:click=move |_| { toast::info("Info message"); }
                 >
                     "Info"
                 </button>
