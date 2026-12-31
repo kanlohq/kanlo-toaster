@@ -104,6 +104,8 @@ pub fn Toaster(
 
                                 {toast.message}
 
+                                <button type="button">"TEST BUTTON"</button>
+
                             </div>
                         }
                     }
