@@ -55,6 +55,7 @@
     opacity 0.4s;
   animation: kanlo-toast-in 0.4s ease;
   pointer-events: auto;
+  padding-right: 40px;
 }
 
 [data-position^="bottom"] .kanlo-toast {
@@ -139,20 +140,24 @@
   position: absolute;
   top: 8px;
   right: 8px;
+  z-index: 2;
+
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
+
+  width: 24px;
+  height: 24px;
   padding: 0;
+
+  appearance: none;
   border: none;
   border-radius: 4px;
+
   background: transparent;
   color: var(--popover-foreground, #171717);
-  opacity: 0.5;
+
+  opacity: 0.65;
   cursor: pointer;
-  transition:
-    opacity 0.2s,
-    background 0.2s;
 }
 
 .kanlo-toast-close:hover {
@@ -161,6 +166,7 @@
 }
 
 .kanlo-toast-close svg {
+  display: block;
   width: 14px;
   height: 14px;
 }
