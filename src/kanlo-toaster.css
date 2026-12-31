@@ -69,8 +69,6 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--popover-foreground, #171717);
-  color: var(--popover, #fff);
   font-size: 10px;
   font-weight: 700;
 }
@@ -175,18 +173,14 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--popover-foreground, #171717);
-  color: var(--popover, #fff);
-  font-size: 10px;
-  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  color: var(--popover-foreground, #171717);
   line-height: 0;
 }
 
 .kanlo-toast-icon svg {
   display: block;
-  width: 12px;
-  height: 12px;
+  width: 16px;
+  height: 16px;
 }

@@ -1,5 +1,5 @@
 use leptos::prelude::*;
-use kanlo_toaster::{toast, Toaster};
+use kanlo_toaster::{toast, Toaster, ToasterOptions};
 use leptos_meta::{provide_meta_context, MetaTags, Stylesheet, Title};
 use leptos_router::{
     components::{Route, Router, Routes},
@@ -29,7 +29,7 @@ pub fn App() -> impl IntoView {
     provide_meta_context();
 
     view! {
-        <Toaster>
+        <Toaster options=ToasterOptions { duration: 100000, position: kanlo_toaster::ToastPosition::TopRight, close_button: true }>
             <Stylesheet id="leptos" href="/pkg/demo.css"/>
             <Title text="Kanlo Toaster Playground"/>
 

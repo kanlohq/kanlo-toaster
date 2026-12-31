@@ -5,12 +5,16 @@ use crate::toast_state::{Toast, ToastData, ToastKind};
 
 pub struct ToasterOptions {
     pub position: ToastPosition,
+    pub duration: u32,
+    pub close_button: bool,
 }
 
 impl Default for ToasterOptions {
     fn default() -> Self {
         Self {
             position: ToastPosition::TopRight,
+            duration: 3000,
+            close_button: true,
         }
     }
 }
@@ -44,7 +48,7 @@ pub fn Toaster(
 ) -> impl IntoView {
     const TOASTER_CSS: &str = include_str!("kanlo-toaster.css");
 
-    let toast = Toast::new();
+    let toast = Toast::new(options.duration);
     let toasts = toast.toasts;
     let dismiss = toast.clone();
 

@@ -3,12 +3,14 @@ use leptos::prelude::*;
 #[derive(Clone)]
 pub struct Toast {
     pub(crate) toasts: RwSignal<Vec<ToastData>>,
+    pub(crate) duration: u32,
 }
 
 impl Toast {
-    pub(crate) fn new() -> Self {
+    pub(crate) fn new(duration: u32) -> Self {
         Self {
             toasts: RwSignal::new(Vec::new()),
+            duration,
         }
     }
 
@@ -44,7 +46,7 @@ impl Toast {
             move || {
                 toasts.try_update(|list| list.retain(|t| t.id != id));
             },
-            std::time::Duration::from_secs(4),
+            std::time::Duration::from_millis(self.duration as u64),
         );
     }
 
