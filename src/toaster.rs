@@ -91,10 +91,6 @@ pub fn Toaster(
 
                         view! {
                             <div class="kanlo-toast" role="status" data-toast-id=id data-kind=kind>
-                                <span aria-hidden="true">{icon}</span>
-
-                                {toast.message}
-
                                 <button
                                     type="button"
                                     class="kanlo-toast-close"
@@ -103,6 +99,11 @@ pub fn Toaster(
                                 >
                                     <Icon glyph=LucideGlyph::X />
                                 </button>
+
+                                <span aria-hidden="true">{icon}</span>
+
+                                {toast.message}
+
                             </div>
                         }
                     }
